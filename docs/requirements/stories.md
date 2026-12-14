@@ -14,3 +14,5 @@ Answered (2026-12-14):
 | Today's workout | Voice trainer v1 | docs/requirements/features/todays-workout.feature | Draft | 2026-12-14 |
 | Log a set by voice | Voice trainer v1 | docs/requirements/features/log-a-set-by-voice.feature | Draft | 2026-12-14 |
 | Next exercise with last time's numbers | Voice trainer v1 | docs/requirements/features/next-exercise-reminder.feature | Draft | 2026-12-14 |
+| Workout screen | Voice trainer v1 | docs/requirements/features/workout-screen.feature | Draft | 2026-12-14 |
+| Workout history | Voice trainer v1 | docs/requirements/features/workout-history.feature | Draft | 2026-12-14 |

@@ -28,6 +28,11 @@ Feature: Today's workout
     When I ask the trainer "What's my workout today?"
     Then the trainer says today is "Chest and arms"
 
+  Scenario: A workout I ended early still counts
+    Given I ended "Chest and arms" early and its skipped exercises have empty rows on the Log tab
+    When I ask the trainer "What's my workout today?" next time
+    Then the trainer says today is "Back, triceps and shoulders"
+
   Scenario: Nothing logged yet
     Given the Log tab has no rows
     When I ask the trainer "What's my workout today?"
@@ -42,3 +47,4 @@ Feature: Today's workout
 #    Manual: in the test sheet, make "Legs" the last logged workout, then ask -> expect "Chest and arms".
 # 4. Nothing logged yet: automated test of that name (empty Log tab).
 #    Manual: point the trainer at a test sheet with an empty Log tab, then ask -> expect "Chest and arms".
+# 5. A workout I ended early still counts: automated test of that name. Manual: end "Chest and arms" early in a test sheet, then ask -> expect "Back, triceps and shoulders".

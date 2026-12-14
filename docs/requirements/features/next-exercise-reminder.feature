@@ -1,6 +1,6 @@
 # Status: draft
 # Epic: Voice trainer v1
-# Out of scope: suggesting a weight or rep count unless I ask (a later story if I want it), charts and progress reports
+# Out of scope: suggesting a weight or rep count unless I ask (a later story if I want it), charts and progress reports, set counts or timers (the trainer moves on only when I say so)
 # Sensitive (DEVOPS.md list): reads my workout Google Sheet through the Google Sheets connector (connector access to personal data)
 # Branch: feature/next-exercise-reminder off the open release branch (fitness-tracker DEVOPS.md)
 # Definition of done: see "Definition of done" in Agent Hub agents/solution-architect.md. Until fitness-tracker adopts the app baseline (its DEVOPS.md), there is no CI or /deploy, so the CI and deploy lines are skipped.
@@ -37,6 +37,25 @@ Feature: Next exercise with last time's numbers
     When I say "Done with dumbbell curls"
     Then the trainer says that's today's workout finished
 
+  Scenario: The trainer waits for me
+    Given I've logged 3 sets of "Bench press"
+    When I haven't said "Done with bench press"
+    Then the trainer stays on "Bench press"
+    And nothing is timed
+
+  Scenario: End the workout early
+    Given today's plan has "Bench press", "Dumbbell curls" and "Tricep pushdowns"
+    And I've logged sets of "Bench press" only
+    When I say "My workout is done"
+    Then the Log tab gets one row each for "Dumbbell curls" and "Tricep pushdowns" with today's date, the workout name, and weight and reps left empty
+    And the trainer says today's workout is finished and names the two exercises marked not done
+
+  Scenario: Last time skips exercises I didn't do
+    Given the newest "Dumbbell curls" row on the Log tab has weight and reps empty
+    And the time before, I did "Dumbbell curls" at 30 pounds for 10
+    When the trainer gives me "Dumbbell curls"
+    Then it says "Last time you did dumbbell curls: 30 pounds for 10"
+
 # Test script
 # 1. Reminder before an exercise I've done before: automated test of that name (sample Log data).
 #    Phone check: in Claude Duet, start an exercise I've logged before -> expect the spoken last-time line and no suggested weight.
@@ -48,3 +67,7 @@ Feature: Next exercise with last time's numbers
 #    Manual: start an exercise with no rows in the test sheet -> expect "no log yet".
 # 5. Last exercise of the day: automated test of that name.
 #    Phone check: say "Done with" the last exercise -> expect the trainer to say today's workout is finished.
+# 6. The trainer waits for me: automated test of that name. Phone check: log sets and say nothing -> expect the trainer to stay on that exercise.
+# 7. End the workout early: automated test of that name (test sheet).
+#    Phone check: log one exercise, then say "My workout is done" -> expect empty rows for the rest and the spoken list of what wasn't done.
+# 8. Last time skips exercises I didn't do: automated test of that name. Manual: in a test sheet, add an empty row after a real one -> expect the real one read out.

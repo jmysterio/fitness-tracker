@@ -7,9 +7,7 @@ Epic **Voice trainer v1**: I talk to the trainer through Claude Duet on my phone
 Answered (2026-12-14):
 1. Stopping partway: the workout ends when I say "my workout is done". Any exercise I didn't do gets one row on the Log tab with weight and reps left empty, which means not done. The next session starts the next workout.
 2. No set count and nothing timed. The trainer moves on only when I say I'm done with an exercise.
-
-Open question:
-3. If the trainer mishears a set, how do I fix it?
+3. Fixing a misheard set: as it saves each set, the trainer shows me the exact row it's writing. When the workout ends it shows a summary of every row, and I ask for corrections then.
 
 | Story | Epic | File | Status | Updated |
 |---|---|---|---|---|

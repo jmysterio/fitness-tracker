@@ -20,11 +20,11 @@ If this summary and the template disagree, the template wins; fix this summary.
 ## Features
 
 - New features start as a user story with the solution architect (Agent Hub `agents/solution-architect.md`): my intent, then a Gherkin story and a test script, then my yes. Nothing gets built before that yes.
-- Stories live in Agent Hub: `stories/fitness-tracker/<short-name>.feature`, listed in `stories/fitness-tracker.md`.
+- Stories live in this repo: `docs/requirements/features/<short-name>.feature`, listed in `docs/requirements/stories.md`. `/start-feature` builds an approved one from there.
 - Small fixes, tweaks and plan edits skip the story.
 
 ## What's different here
 
 - No app yet, so no CI checks, `/deploy`, `ARCHITECTURE.md` or `scripts/`. A merge into `main` is the release.
-- When this becomes an app, run `/adopt-devops` to add the rest of the baseline (CI, git hooks, deploy script, `ARCHITECTURE.md`, `docs/requirements/features/`). Until then, `/start-feature` keeps the story in Agent Hub instead of copying it here.
+- When this becomes an app, run `/adopt-devops` to add the rest of the baseline (CI, git hooks, deploy script, `ARCHITECTURE.md`).
 - Ask me before adding `.github/` workflows, git hooks, or changing this file, as the template's sensitive list says.

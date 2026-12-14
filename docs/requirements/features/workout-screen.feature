@@ -1,6 +1,6 @@
 # Status: draft
 # Epic: Voice trainer v1
-# Out of scope: graphs and progress over time (a later story), logging or editing sets by tapping (voice is the main input; the screen is secondary), timers per exercise or set
+# Out of scope: the history page (its own story, workout-history.feature), graphs and progress over time (a later story), logging or editing sets by tapping (voice is the main input; the screen is secondary), timers per exercise or set
 # Sensitive (DEVOPS.md list): reads my workout Google Sheet through the Google Sheets connector (connector access to personal data)
 # Branch: feature/workout-screen off the open release branch (fitness-tracker DEVOPS.md)
 # Definition of done: see "Definition of done" in Agent Hub agents/solution-architect.md. Until fitness-tracker adopts the app baseline (its DEVOPS.md), there is no CI or /deploy, so the CI and deploy lines are skipped.
@@ -44,17 +44,6 @@ Feature: Workout screen
     And it lists each exercise with the weight and reps of every set
     And it numbers every set, so I can ask the trainer to fix one by its number
 
-  Scenario: Days I worked out
-    Given I logged workouts on Monday and Wednesday this week
-    When I open the history page
-    Then it lists those days, newest first, with each day's workout name
-
-  Scenario: One day's exercises
-    Given the history page lists Wednesday
-    When I tap Wednesday
-    Then it lists the exercises I did that day, each with the weight and reps of every set
-    And exercises I skipped that day are marked not done
-
 # Test script
 # 1. Today's checklist at a glance: automated test of that name (sample Plan and Log data).
 #    Phone check: mid-workout, open the screen -> expect ticks for done, a spinner on the current exercise, empty boxes for the rest.
@@ -63,5 +52,3 @@ Feature: Workout screen
 # 4. Readable upright or sideways: automated test of that name at 393 px upright and sideways.
 #    Phone check: prop the phone a few feet away, both ways round -> expect to read every exercise name.
 # 5. Summary when I end the workout: automated test of that name. Phone check: skip one exercise, say "My workout is done" -> expect total time, completed versus skipped, and numbered sets with weight and reps.
-# 6. Days I worked out: automated test of that name. Manual: with test data on two days, open history -> expect both days, newest first.
-# 7. One day's exercises: automated test of that name. Manual: tap a day -> expect its exercises with sets, skipped ones marked not done.

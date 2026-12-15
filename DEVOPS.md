@@ -26,5 +26,6 @@ If this summary and the template disagree, the template wins; fix this summary.
 ## What's different here
 
 - No app yet, so no CI checks, `/deploy`, `ARCHITECTURE.md` or `scripts/`. A merge into `main` is the release.
+- No release gate here: it needs CI to judge a pull request. Feature pull requests into the release branch are merged by hand until this repo has CI.
 - When this becomes an app, run `/adopt-devops` to add the rest of the baseline (CI, git hooks, deploy script, `ARCHITECTURE.md`).
 - Ask me before adding `.github/` workflows, git hooks, or changing this file, as the template's sensitive list says.

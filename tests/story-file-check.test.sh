@@ -37,6 +37,13 @@ ok=no; [ $code -ne 0 ] && echo "$out" | grep -q 'docs/requirements/features/samp
 result "$name" $ok
 rm -rf "$repo"
 
+name="A story row points at a missing file (path doesn't end in .feature)"
+repo="$(make_repo)"; sed -i 's/sample\.feature/sample.featur/' "$repo/docs/requirements/stories.md"
+out="$("$check" "$repo")"; code=$?
+ok=no; [ $code -ne 0 ] && echo "$out" | grep -q 'sample.featur' && ok=yes
+result "$name" $ok
+rm -rf "$repo"
+
 name="A story file has no status line"
 repo="$(make_repo)"; printf 'Feature: Sample\n' > "$repo/docs/requirements/features/sample.feature"
 out="$("$check" "$repo")"; code=$?

@@ -11,14 +11,24 @@ count=0
 problems=0
 while IFS= read -r file; do
   count=$((count + 1))
-  if [ ! -f "$root/$file" ]; then
+  if [ -z "$file" ] || [ "${file%.feature}" = "$file" ]; then
+    echo "Not a story file path in a story row: '$file'"
+    problems=$((problems + 1))
+  elif [ ! -f "$root/$file" ]; then
     echo "Missing story file: $file"
     problems=$((problems + 1))
   elif ! head -n 1 "$root/$file" | grep -q '^# Status:'; then
     echo "No status line at the top of: $file"
     problems=$((problems + 1))
   fi
-done < <(awk -F'|' '/^\|/ { f=$4; gsub(/^[ \t]+|[ \t]+$/, "", f); if (f ~ /\.feature$/) print f }' "$list")
+# Every table row is a story row, except the header (first row) and the |---| line.
+done < <(awk -F'|' '
+  /^[ \t]*\|/ {
+    n++
+    if (n == 1) next
+    if ($0 ~ /^[ \t]*\|[-: |]+\|[ \t\r]*$/) next
+    f=$4; gsub(/^[ \t]+|[ \t\r]+$/, "", f); print f
+  }' "$list")
 
 if [ "$problems" -gt 0 ]; then
   echo "Story file check failed: $problems problem(s) in $count stories."

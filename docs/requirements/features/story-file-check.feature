@@ -1,4 +1,4 @@
-# Status: draft
+# Status: approved 2026-12-19
 # Epic: none
 # Visual: no
 # Out of scope: running the check in GitHub Actions (no CI here yet), checking what the scenarios say, fixing anything it finds

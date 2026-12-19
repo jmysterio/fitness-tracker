@@ -26,5 +26,7 @@ Each feature gets one `.feature` file here, written in Gherkin before any code. 
 
 The status of each story is in `stories.md`.
 
+To check that every row in `stories.md` points at a story file with a status line, run `bash tests/story-file-check.sh`. Its tests: `bash tests/story-file-check.test.sh`.
+
 ## Later
 If a Gherkin test runner gets added (Cucumber, pytest-bdd, Playwright-bdd), these files become runnable tests. Until then they're the written acceptance criteria.

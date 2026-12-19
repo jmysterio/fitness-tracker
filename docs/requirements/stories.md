@@ -16,3 +16,4 @@ Answered (2026-12-14):
 | Next exercise with last time's numbers | Voice trainer v1 | docs/requirements/features/next-exercise-reminder.feature | Backlog | 2026-12-14 |
 | Workout screen | Voice trainer v1 | docs/requirements/features/workout-screen.feature | Backlog | 2026-12-14 |
 | Workout history | Voice trainer v1 | docs/requirements/features/workout-history.feature | Backlog | 2026-12-14 |
+| Story file check | none | docs/requirements/features/story-file-check.feature | Ready to build | 2026-12-19 |
